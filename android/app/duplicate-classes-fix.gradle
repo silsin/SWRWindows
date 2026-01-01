@@ -1,0 +1,13 @@
+// Custom script to handle duplicate classes in AAB builds
+// This script will be applied to handle BouncyCastle and OpenVPN conflicts
+
+android {
+    // Custom DEX options to handle duplicate classes
+    dexOptions {
+        javaMaxHeapSize = "4g"
+        preDexLibraries = false
+        jumboMode = true
+    }
+    
+    // Note: buildTypes and packagingOptions are handled in main build.gradle.kts
+}

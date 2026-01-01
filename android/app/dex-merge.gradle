@@ -1,0 +1,31 @@
+// Custom DEX merging script to handle duplicate classes
+// This script will be applied to handle BouncyCastle and OpenVPN conflicts
+
+android {
+    // Custom DEX options to handle duplicate classes
+    dexOptions {
+        javaMaxHeapSize = "4g"
+        preDexLibraries = false
+        jumboMode = true
+    }
+    
+    // Custom packaging options to handle duplicate classes
+    packagingOptions {
+        // Handle duplicate BouncyCastle classes
+        pickFirst "**/org/bouncycastle/**"
+        pickFirst "**/org/spongycastle/**"
+        
+        // Handle duplicate OpenVPN classes
+        pickFirst "**/de/blinkt/openvpn/**"
+        
+        // Exclude conflicting duplicate classes
+        exclude "**/org/spongycastle/util/encoders/Base64.class"
+        exclude "**/org/bouncycastle/util/encoders/Base64.class"
+        
+        // Force use of one version
+        pickFirst "**/org/bouncycastle/util/encoders/Base64.class"
+    }
+    
+    // Custom build configuration for handling conflicts
+    // Note: buildTypes configuration is handled in main build.gradle.kts
+}

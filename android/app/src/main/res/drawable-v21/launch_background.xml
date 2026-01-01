@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Native splash that matches Flutter splash screen (Android 5.0+) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Light gradient background matching Flutter splash -->
+    <item android:drawable="@color/splash_background" />
+</layer-list>

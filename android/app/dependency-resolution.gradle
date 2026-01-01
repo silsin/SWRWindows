@@ -1,0 +1,37 @@
+// Advanced dependency resolution to handle duplicate classes
+// This script resolves conflicts at the dependency level for both OpenVPN and IKEv2
+
+configurations.all {
+    resolutionStrategy {
+        // Force single version of BouncyCastle across all libraries
+        force("org.bouncycastle:bcprov-jdk15on:1.70")
+        force("org.bouncycastle:bcpkix-jdk15on:1.70")
+        
+        // Force single version of OpenVPN library to avoid conflicts
+        force("de.blinkt:openvpn:0.7.33")
+        
+        // Handle duplicate classes by forcing specific versions
+        eachDependency { details ->
+            if (details.requested.group == "org.bouncycastle" || 
+                details.requested.group == "org.spongycastle") {
+                details.useVersion("1.70")
+            }
+            // Force OpenVPN library version to avoid conflicts
+            if (details.requested.group == "de.blinkt" && 
+                details.requested.name == "openvpn") {
+                details.useVersion("0.7.33")
+            }
+        }
+    }
+    
+    // Note: OpenVPN is temporarily disabled, so no exclusions needed
+    // Exclude duplicate OpenVPN classes from flutter_vpn to avoid conflicts
+    // exclude(group: "de.blinkt", module: "openvpn-core")
+    // exclude(group: "de.blinkt", module: "openvpn")
+    
+    // Exclude BouncyCastle from flutter_vpn to use single version
+    exclude(group: "org.bouncycastle")
+    exclude(group: "org.spongycastle")
+}
+
+// Note: packaging options are handled in main build.gradle.kts

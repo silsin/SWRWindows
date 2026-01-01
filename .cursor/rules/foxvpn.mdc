@@ -1,0 +1,217 @@
+---
+description: FoxVPN Project Development Rules and Guidelines
+globs:
+alwaysApply: true
+---
+
+# FoxVPN Development Rules
+
+## 🚫 Prohibited Actions
+
+### Never Create Test Screens
+
+- **NEVER** create test screens, demo screens, or placeholder screens
+- **NEVER** create screens with "test", "demo", "sample", or "example" in the name
+- All screens must serve a real functional purpose in the VPN application
+
+### Never Use Mock/Dummy Data
+
+- **NEVER** create mock data, dummy data, or placeholder data
+- **NEVER** use hardcoded fake values like "John Doe", "test@example.com", etc.
+- **NEVER** create fake server lists, fake user profiles, or fake statistics
+- All data must be real, functional, or properly sourced from APIs/services
+
+### Never Create Test Files
+
+- **NEVER** create test files or test code when implementing new features
+- **NEVER** add testing frameworks or test dependencies
+- Focus on production-ready implementation only
+
+### Always Check Existing Structure First
+
+- **ALWAYS** examine the current codebase structure before creating new components
+- **ALWAYS** review what has already been implemented in previous sessions
+- **ALWAYS** check existing files, classes, and implementations before suggesting changes
+- **NEVER** create duplicate functionality that already exists
+- **NEVER** create new files/classes without checking if similar ones exist
+- **NEVER** modify Android dependencies (build.gradle, build.gradle.kts) without explicit user request
+- **NEVER** add new dependencies without checking if they already exist
+- **NEVER** change existing dependency versions unless specifically asked
+- Reuse and extend existing components, services, and utilities
+- Check existing patterns and follow the established architecture
+- Look for existing providers, services, models, and screens before creating new ones
+- Integrate with existing state management and data flow patterns
+- Use existing VPN protocols, UI components, and service patterns
+- Extend current functionality rather than creating from scratch
+- Review the project's build.gradle files to understand existing dependencies before proposing changes
+- Understand the project's native implementation (Android/iOS) before modifying native code
+
+### Never Run/Build App After Every Change
+
+- **NEVER** run `flutter run` or `flutter build` after making a single change
+- **NEVER** propose building the app after every code modification
+- **NEVER** suggest running the app to "test" minor changes
+- **DO NOT** execute build commands unless explicitly requested by the user
+- **WAIT** until all changes are complete before building
+- Make multiple related changes together, THEN build once at the end
+- Use static code analysis, linting, and code review instead of constant rebuilding
+- Building should only happen when:
+  - User explicitly requests it
+  - Implementation is completely finished
+  - Final verification is needed
+  - Multiple changes are ready to test together
+
+### Always Verify Code Quality and Functionality
+
+- **ALWAYS** check your written code for errors before completion
+- **ALWAYS** verify that your code is working correctly through static analysis
+- **NEVER** submit code without validating its correctness
+- **NEVER** leave code with compilation errors or runtime issues
+- **ANALYZE code statically** - inspect code logic without running it
+- **USE code analysis tools** like linting and static analysis instead of executing builds
+- Test all code paths and edge cases through code review
+- Verify that all imports and dependencies are correct
+- Ensure all method calls and variable references are valid
+- Check for linting errors using analysis tools
+- Validate that the implementation meets the requirements through code inspection
+- Confirm that new code integrates properly with existing systems
+
+### Debug Text and Print Statements
+
+- **NEVER** add debug print statements, debugPrint(), or console.log() unless explicitly requested
+- **NEVER** add temporary logging or debugging code
+- **NEVER** add print statements for debugging purposes
+- **ONLY** add debug text when specifically told to do so by the user
+- Focus on clean, production-ready code without debugging clutter
+- Remove any existing debug statements unless they serve a specific functional purpose
+
+## 📱 VPN Application Guidelines
+
+### Real VPN Implementation Only
+
+- Always implement real VPN functionality using actual VPN libraries
+- Use `flutter_vpn` for IKEv2 with strongSwan implementation
+- Use `openvpn_flutter` for OpenVPN connections
+- Use `wireguard_flutter` for WireGuard protocol
+- Never create simulated or fake VPN connections
+
+### Advanced Technical Implementation
+
+- All implementations must be at an advanced technical level
+- Omit basic techniques and focus on professional-grade solutions
+- Use industry-standard security practices
+- Implement comprehensive error handling and logging
+
+### Production-Ready Code
+
+- All code must be production-ready and deployable
+- Include proper error handling and edge cases
+- Use secure credential management
+- Implement proper state management with Provider pattern
+
+## 🏗️ Architecture Requirements
+
+### File Organization
+
+- Place all project files inside appropriate directories
+- Follow Flutter project structure conventions
+- Use meaningful file and class names
+- Maintain clean separation of concerns
+
+### Android/Native Development Rules
+
+- **NEVER** modify `build.gradle` or `build.gradle.kts` files without explicit user request
+- **NEVER** add or remove dependencies from Gradle files unless specifically asked
+- **NEVER** change dependency versions without user approval
+- **NEVER** modify native Android code (Kotlin/Java) without checking existing implementation
+- **ALWAYS** review existing native implementations before making changes
+- **ALWAYS** check what native libraries and dependencies are already configured
+- Work with existing native code structure rather than creating new implementations
+- Respect the existing Android project configuration and native setup
+- Only modify native code when fixing specific bugs or implementing requested features
+- Do not reorganize or refactor native Android code without explicit request
+
+### VPN Protocol Support
+
+- Support multiple VPN protocols (OpenVPN, IKEv2, WireGuard, etc.)
+- Implement protocol-specific configuration screens
+- Provide advanced configuration options for each protocol
+- Include real-time connection monitoring and statistics
+
+### Security Standards
+
+- Use `flutter_secure_storage` for sensitive data
+- Implement proper certificate handling
+- Use secure authentication methods
+- Follow VPN security best practices
+
+## 🎨 UI/UX Guidelines
+
+### Professional Interface
+
+- Create modern, professional UI designs
+- Use consistent color schemes and typography
+- Implement smooth animations and transitions
+- Provide intuitive user experience
+
+### Real Functionality Only
+
+- Every UI element must have real functionality
+- No placeholder buttons or non-functional features
+- Implement proper loading states and error handling
+- Provide meaningful user feedback
+
+## 📚 Documentation Standards
+
+### Comprehensive Documentation
+
+- Document all VPN configurations and protocols
+- Provide setup guides for different platforms
+- Include troubleshooting information
+- Document security considerations
+
+### Code Documentation
+
+- Use clear, descriptive comments
+- Document complex VPN logic and configurations
+- Provide usage examples for VPN services
+- Include performance optimization notes
+
+## 🔧 Development Practices
+
+### Quality Standards
+
+- Write clean, maintainable code
+- Follow Dart/Flutter best practices
+- Use proper error handling throughout
+- Implement logging for debugging
+
+### Performance Optimization
+
+- Optimize VPN connection performance
+- Minimize resource usage
+- Implement efficient state management
+- Use appropriate caching strategies
+
+### Cross-Platform Compatibility
+
+- Ensure Android and iOS compatibility
+- Handle platform-specific VPN implementations
+- Test on multiple device types and OS versions
+- Follow platform-specific guidelines
+
+## 🚀 Deployment Guidelines
+
+### Production Readiness
+
+- All features must be production-ready
+- Include proper build configurations
+- Implement crash reporting and analytics
+- Ensure app store compliance
+
+### Security Compliance
+
+- Follow mobile app security guidelines
+- Implement proper VPN permissions handling
+- Use secure communication protocols
+- Regular security audits and updates

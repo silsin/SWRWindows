@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Certificate expiration time plurals -->
+    <plurals name="months_left">
+        <item quantity="one">%d month left</item>
+        <item quantity="other">%.1f months left</item>
+    </plurals>
+    
+    <plurals name="days_left">
+        <item quantity="one">%d day left</item>
+        <item quantity="other">%.1f days left</item>
+    </plurals>
+    
+    <plurals name="hours_left">
+        <item quantity="one">%d hour left</item>
+        <item quantity="other">%.1f hours left</item>
+    </plurals>
+</resources>
+

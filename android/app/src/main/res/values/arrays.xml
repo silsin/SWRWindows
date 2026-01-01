@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="connection_states">
+        <item>Disconnected</item>
+        <item>Connecting</item>
+        <item>Connected</item>
+        <item>Reconnecting</item>
+        <item>Disconnecting</item>
+        <item>Failed</item>
+    </string-array>
+</resources>

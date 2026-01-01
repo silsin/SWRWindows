@@ -1,0 +1,36 @@
+// Advanced conflict resolution for duplicate OpenVPN classes
+// This script implements sophisticated class merging for both libraries
+
+android {
+    // Note: buildTypes configuration is handled in main build.gradle.kts
+    // This file only provides additional packaging and DEX options
+    
+    // Advanced packaging options for duplicate class resolution
+    packagingOptions {
+        // Handle duplicate OpenVPN classes by merging them
+        pickFirst "**/de/blinkt/openvpn/core/ConnectionStatus.class"
+        pickFirst "**/de/blinkt/openvpn/core/OpenVpnManagementThread.class"
+        pickFirst "**/de/blinkt/openvpn/core/VpnStatus.class"
+        pickFirst "**/de/blinkt/openvpn/core/OpenVPNService.class"
+        pickFirst "**/de/blinkt/openvpn/core/VpnProfile.class"
+        pickFirst "**/de/blinkt/openvpn/core/ProfileManager.class"
+        
+        // Handle duplicate BouncyCastle classes
+        pickFirst "**/org/bouncycastle/**"
+        pickFirst "**/org/spongycastle/**"
+        
+        // Exclude conflicting duplicate classes
+        exclude "**/org/spongycastle/util/encoders/Base64.class"
+        exclude "**/org/bouncycastle/util/encoders/Base64.class"
+        
+        // Force use of one version
+        pickFirst "**/org/bouncycastle/util/encoders/Base64.class"
+    }
+    
+    // Custom DEX options for handling large number of methods
+    dexOptions {
+        javaMaxHeapSize = "4g"
+        preDexLibraries = false
+        jumboMode = true
+    }
+}
